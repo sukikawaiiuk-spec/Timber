@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-geist-sans: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  /* Prevent text size inflation on mobile */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Prevent pull-to-refresh from interfering with canvas drag */
+.canvas-container {
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+/* Smooth transitions for element selection handles */
+.moveable-control {
+  transition: none !important;
+}
+
+/* Background pattern utilities */
+.bg-pattern-dots {
+  background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-pattern-lines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 24px,
+    #e5e7eb 24px,
+    #e5e7eb 25px
+  );
+}
+
+.bg-pattern-grid {
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 24px, #e5e7eb 24px, #e5e7eb 25px),
+    repeating-linear-gradient(90deg, transparent, transparent 24px, #e5e7eb 24px, #e5e7eb 25px);
+}
+
+/* Washi tape patterns */
+.washi-dots::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.5) 2px, transparent 2px);
+  background-size: 10px 10px;
+}
+
+.washi-stripes::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.3) 0px,
+    rgba(255,255,255,0.3) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
